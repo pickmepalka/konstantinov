@@ -2,6 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self'; form-action https://formsubmit.co; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3f0">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -58,24 +61,27 @@
             </div>
           </div>
         </div>
-        <form class="contact__form" action="https://formsubmit.co/dizain@mmkonstantinov.ru" method="POST">
+        <form class="contact__form" action="https://formsubmit.co/dizain@mmkonstantinov.ru" method="POST" referrerpolicy="strict-origin">
           <input type="hidden" name="_subject" value="Новая заявка с сайта KONSTANTINOV">
           <input type="hidden" name="_next" value="https://mmkonstantinov.ru/contact.html?sent=1">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off">
+          <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-group">
-            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" maxlength="80" required>
           </div>
           <div class="form-group">
-            <input type="email" name="email" placeholder="Email" required>
+            <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="120" required>
           </div>
           <div class="form-group">
-            <input type="tel" name="phone" placeholder="Телефон">
+            <input type="tel" name="phone" placeholder="Телефон" autocomplete="tel" maxlength="20" inputmode="tel">
           </div>
           <div class="form-group">
-            <textarea name="message" placeholder="Сообщение" rows="4" required></textarea>
+            <textarea name="message" placeholder="Сообщение" rows="4" maxlength="2000" required></textarea>
           </div>
+          <label class="form-consent">
+            <input type="checkbox" name="consent" value="да" required>
+            <span>Согласен на обработку имени, телефона и почты, чтобы мастерская ответила на эту заявку. Для рассылки данные не используются.</span>
+          </label>
           <button type="submit" class="btn btn--primary">Отправить</button>
         </form>
       </div>

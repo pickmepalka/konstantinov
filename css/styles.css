@@ -882,6 +882,23 @@ body.page-home .hero {
   display: none !important;
 }
 
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--color-text-light);
+}
+
+.form-consent input {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  flex-shrink: 0;
+  accent-color: var(--color-text);
+}
+
 .contact__success {
   padding: 16px 20px;
   border: 1px solid rgba(0, 0, 0, 0.12);
